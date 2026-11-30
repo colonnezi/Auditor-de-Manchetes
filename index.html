@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contraprova · Auditor de manchetes</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body><header><div class="wrap mast"><strong><span aria-hidden="true">◩</span> Contraprova</strong><nav class="page-tabs" aria-label="Áreas do Contraprova">
+<a id="ir-auditor" href="#auditor" aria-current="page">Auditor de manchetes</a>
+<a id="ir-laboratorio" href="#laboratorio">Laboratório de prompts</a>
+</nav></div></header><main class="wrap">
+<section id="auditor" aria-labelledby="titulo-auditor"><h1 id="titulo-auditor">Auditor de manchetes<span>.</span></h1><p class="intro">Até onde os dados sustentam o título? Confronte cada manchete com a fonte primária e teste seu próprio veredito.</p>
+<div class="grid"><aside><h2>Casos publicados</h2><nav id="casos" aria-label="Escolher manchete"></nav></aside><article id="ficha" aria-live="polite">
+<div class="meta"><span id="veiculo"></span><time id="data"></time></div><h2 id="titulo">Carregando manchetes…</h2><a id="noticia">Ler publicação original ↗</a>
+<section><div class="meta">Evidência · síntese da fonte</div><ol id="evidencias"></ol><a id="fonte"></a></section>
+<section><h3>Seu veredito</h3><div id="escolhas"></div><div id="gabarito" hidden></div></section></article></div>
+</section>
+<section id="laboratorio" aria-labelledby="titulo-laboratorio" hidden>
+<h1 id="titulo-laboratorio">Laboratório de prompts<span>.</span></h1>
+<p class="intro">Se o modelo lê a mesma manchete e recebe os mesmos dados, mudar a instrução muda o veredito?</p>
+<section class="lab-block">
+<h2>O que muda entre as rodadas?</h2>
+<p>Um prompt é a instrução que orienta o modelo. Na primeira rodada, ele recebe uma pergunta direta. Na segunda, recebe critérios para conferir cada afirmação. A manchete, as evidências, o modelo e o formato de resposta são os mesmos.</p>
+<p>Por exemplo, confirmar uma taxa de desemprego é uma tarefa. Decidir se ela foi a menor de toda a história exige conferir quando a série começou. O experimento mostra se o modelo percebe essa diferença com cada instrução.</p>
+<details><summary>Ler os dois prompts</summary><div id="prompts"></div></details>
+</section>
+<section class="lab-block">
+<h2>Compare as respostas do seu modelo</h2>
+<p>O avaliador roda no seu computador com o Ollama. Ele grava duas respostas para cada uma das três manchetes. Importe esse arquivo para comparar os vereditos e ler a justificativa de cada versão.</p>
+<details><summary>Como gerar o arquivo de resultados</summary>
+<ol><li>Com o Ollama em execução, consulte os modelos instalados com <code>ollama list</code>.</li>
+<li>Na pasta do projeto, substitua <code>NOME_DO_MODELO</code> pelo nome escolhido e execute
+<pre>python3 scripts/avaliar.py --modelo NOME_DO_MODELO</pre></li>
+<li>Quando a execução terminar, selecione o arquivo <code>resultados.json</code> abaixo.</li></ol></details>
+<label class="upload">Importar resultados <input id="arquivo" type="file" accept="application/json,.json"></label>
+<p id="status" role="status">Nenhuma execução carregada.</p>
+<div id="resultado-caso" hidden><label for="caso-lab">Manchete da comparação</label><select id="caso-lab"></select>
+<div id="comparacao"></div><p id="criterio-lab"></p></div>
+</section></section></main></body></html>

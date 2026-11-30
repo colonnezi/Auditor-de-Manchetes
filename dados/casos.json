@@ -1,0 +1,44 @@
+[
+  {
+    "id": "desemprego-2024",
+    "tema": "Mercado de trabalho",
+    "veiculo": "IstoÉ Dinheiro",
+    "data": "2025-01-31",
+    "titulo": "Taxa de desemprego no Brasil fica em 6,6% em 2024, menor patamar da história",
+    "noticia": "https://istoedinheiro.com.br/taxa-de-desemprego-no-brasil-fica-em-66-em-2024-menor-patamar-da-historica",
+    "instituicao": "IBGE · PNAD Contínua",
+    "fonte": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/42531-taxa-de-desocupacao-fica-em-6-2-em-dezembro-e-media-do-ano-fica-em-6-6-menor-patamar-da-serie-historica",
+    "evidencias": ["A taxa média anual de desocupação foi de 6,6% em 2024 e de 7,8% em 2023.", "Na série comparável da PNAD Contínua, iniciada em 2012, a média de 2024 foi a menor até aquela divulgação."],
+    "referencia": "escopo_ampliado",
+    "criterio": "O percentual anual está correto. Pela leitura literal do título, o recorde abrange toda a história do país. A pesquisa sustenta o recorde desde 2012. O corpo da própria matéria informa esse limite.",
+    "chave": "Período de comparação"
+  },
+  {
+    "id": "pib-2024",
+    "tema": "Atividade econômica",
+    "veiculo": "CNN Brasil",
+    "data": "2025-03-07",
+    "titulo": "Economia brasileira cresce 3,4% em 2024, diz IBGE",
+    "noticia": "https://www.cnnbrasil.com.br/agro/economia-brasileira-cresce-34-em-2024-diz-ibge/",
+    "instituicao": "IBGE · Contas Nacionais",
+    "fonte": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42774-pib-cresce-3-4-em-2024-e-fecha-o-ano-em-r-11-7-trilhoes",
+    "evidencias": ["O volume do PIB brasileiro em 2024 superou o de 2023 em 3,4%.", "Em termos reais, o PIB por habitante cresceu 3,0% no mesmo período."],
+    "referencia": "sustentada",
+    "criterio": "A taxa de 3,4% corresponde ao PIB agregado. Indicador, período e magnitude coincidem com a divulgação contemporânea do IBGE.",
+    "chave": "Agregado e per capita"
+  },
+  {
+    "id": "mapa-da-fome",
+    "tema": "Segurança alimentar",
+    "veiculo": "Ministério do Desenvolvimento e Assistência Social",
+    "data": "2025-07-28",
+    "titulo": "Brasil sai do Mapa da Fome da ONU: conquista histórica reflete políticas públicas eficazes",
+    "noticia": "https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2025/brasil-sai-do-mapa-da-fome-da-onu-conquista-historica-reflete-politicas-publicas-eficazes",
+    "instituicao": "FAO · SOFI 2025",
+    "fonte": "https://www.fao.org/brasil/news/detail/Brasil-voltou-a-sair-do-Mapa-da-Fome/pt",
+    "evidencias": ["Na média de 2022 a 2024, a proporção estimada de pessoas subalimentadas no Brasil ficou abaixo de 2,5%, atendendo ao critério de saída do Mapa da Fome.", "A FAO contextualiza a trajetória com políticas e participação social. A nota apresenta o indicador e uma interpretação institucional, sem estimativa do efeito isolado das políticas."],
+    "referencia": "evidencia_insuficiente",
+    "criterio": "A saída do Mapa está documentada. A interpretação de que as políticas foram eficazes é compatível com o relato institucional. Medir quanto elas contribuíram exigiria outra evidência. O gabarito se refere à manchete inteira diante desta ficha.",
+    "chave": "Descrição e atribuição causal"
+  }
+]
