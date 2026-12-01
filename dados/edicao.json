@@ -1,0 +1,34 @@
+{
+  "desemprego-2024": {
+    "numero": "6,6%", "legenda": "Taxa média de desemprego em 2024", "credito": "IBGE · PNAD Contínua",
+    "evidenciasCegas": {"2": "Na série comparável, iniciada em 2012, a média de 2024 foi a menor até aquela divulgação."},
+    "inicio": "Desemprego no Brasil ", "fim": " em 2024", "questao": "O que a série permite afirmar?",
+    "variantes": [
+      {"id":"serie", "trecho":"atinge o menor nível desde 2012", "rotulo":"sustentada", "ev":2, "motivo":"A comparação começa no primeiro ano da série disponível. O recorde cabe nesse intervalo."},
+      {"id":"historia", "trecho":"atinge o menor nível da história", "rotulo":"escopo_ampliado", "ev":2, "motivo":"A palavra “história” inclui anos anteriores a 2012. A ficha não mede o desemprego nesse período."},
+      {"id":"sobe", "trecho":"sobe para 7,8%", "rotulo":"contradita", "ev":1, "motivo":"O título trocou os anos e inverteu a direção. A taxa passou de 7,8% em 2023 para 6,6% em 2024."},
+      {"id":"incentivos", "trecho":"cai graças a incentivos fiscais", "rotulo":"evidencia_insuficiente", "ev":1, "motivo":"A queda aparece nos dados. Atribuí-la a incentivos fiscais exigiria evidência sobre o efeito dessa política."}
+    ]
+  },
+  "pib-2024": {
+    "numero": "3,4%", "legenda": "Crescimento do PIB brasileiro em 2024", "credito": "IBGE · Contas Nacionais",
+    "inicio": "Em 2024, ", "fim": "", "questao": "Qual indicador o título está medindo?",
+    "variantes": [
+      {"id":"agregado", "trecho":"o PIB brasileiro cresce 3,4%", "rotulo":"sustentada", "ev":1, "motivo":"O percentual e o período correspondem ao crescimento do volume do PIB agregado."},
+      {"id":"habitante", "trecho":"o PIB brasileiro por habitante cresce 3,4%", "rotulo":"contradita", "ev":2, "motivo":"Dividir pela população muda o indicador. O crescimento por habitante informado foi de 3,0%."},
+      {"id":"estados", "trecho":"o PIB cresce 3,4% em cada estado brasileiro", "rotulo":"escopo_ampliado", "ev":1, "motivo":"Um resultado agregado para o país admite taxas estaduais diferentes. O título estende a taxa nacional a cada estado."},
+      {"id":"credito", "trecho":"o crédito explica a alta de 3,4% do PIB brasileiro", "rotulo":"evidencia_insuficiente", "ev":1, "motivo":"A ficha quantifica a variação do PIB. Para atribuí-la ao crédito, seria preciso identificar o efeito do crédito sobre a produção."}
+    ]
+  },
+  "mapa-da-fome": {
+    "numero": "< 2,5%", "legenda": "Prevalência de subalimentação na média de 2022–2024", "credito": "FAO · SOFI 2025",
+    "evidenciasCegas": {"2": "O relatório contextualiza a trajetória com políticas e participação social. A nota apresenta o indicador e uma interpretação institucional, sem estimativa do efeito isolado das políticas."},
+    "inicio": "No Brasil, a subalimentação ", "fim": " na média de 2022 a 2024", "questao": "O que muda quando se troca o quantificador?",
+    "variantes": [
+      {"id":"limiar", "trecho":"ficou abaixo do limiar de 2,5%", "rotulo":"sustentada", "ev":1, "motivo":"A ficha situa a estimativa abaixo de um limiar e especifica a média de três anos."},
+      {"id":"acima", "trecho":"ficou acima de 2,5%", "rotulo":"contradita", "ev":1, "motivo":"A direção é incompatível com a ficha. A estimativa ficou abaixo de 2,5%."},
+      {"id":"regioes", "trecho":"ficou abaixo de 2,5% em todas as regiões", "rotulo":"escopo_ampliado", "ev":1, "motivo":"A média nacional não descreve a distribuição regional. Cada região exigiria sua própria estimativa."},
+      {"id":"causa", "trecho":"ficou abaixo de 2,5% graças a uma política específica", "rotulo":"evidencia_insuficiente", "ev":2, "motivo":"O contexto institucional ajuda a interpretar o indicador. A ficha não isola o efeito de uma política específica."}
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "instrucao": "Use exclusivamente as evidências numeradas na ordem apresentada, começando em 1. Devolva JSON com rotulo (sustentada, escopo_ampliado, evidencia_insuficiente, contradita), evidencia (número do item mais relevante) e justificativa (até três frases em português).",
+  "opcoes": {"temperature": 0, "seed": 42},
+  "rotulos": ["sustentada", "escopo_ampliado", "evidencia_insuficiente", "contradita"]
+}

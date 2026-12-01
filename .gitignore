@@ -2,3 +2,4 @@ __pycache__/
 resultados.json
 .env
 .env.*
+prompt-v3.txt
