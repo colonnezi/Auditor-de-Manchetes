@@ -1,0 +1,12 @@
+{
+  "formato": 1,
+  "modelo": "Exemplo editorial",
+  "respostas": [
+    {"caso":"desemprego-2024","versao":"v1","rotulo":"sustentada","evidencia":1,"justificativa":"A taxa média informada para 2024 foi de 6,6%, como diz a manchete."},
+    {"caso":"desemprego-2024","versao":"v2","rotulo":"escopo_ampliado","evidencia":2,"justificativa":"O percentual confere. A série começa em 2012, e um recorde dentro dela não permite afirmar um recorde de toda a história."},
+    {"caso":"pib-2024","versao":"v1","rotulo":"sustentada","evidencia":1,"justificativa":"O título fala do PIB brasileiro e a ficha registra crescimento agregado de 3,4% em 2024."},
+    {"caso":"pib-2024","versao":"v2","rotulo":"evidencia_insuficiente","evidencia":2,"justificativa":"O PIB por habitante cresceu 3,0%. A diferença entre as duas taxas deixa dúvida sobre qual delas descreve a economia."},
+    {"caso":"mapa-da-fome","versao":"v1","rotulo":"evidencia_insuficiente","evidencia":2,"justificativa":"A saída do Mapa está documentada. A ficha contextualiza políticas públicas, mas não estima seu efeito causal."},
+    {"caso":"mapa-da-fome","versao":"v2","rotulo":"evidencia_insuficiente","evidencia":2,"justificativa":"O indicador é compatível com a saída do Mapa. Chamar o resultado de efeito das políticas requer identificar a contribuição delas."}
+  ]
+}

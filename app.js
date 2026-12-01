@@ -1,126 +1,123 @@
-const labels = {sustentada:"Sustentada", escopo_ampliado:"Escopo ampliado", evidencia_insuficiente:"Evidência insuficiente", contradita:"Contradita"};
-const $ = id => document.getElementById(id);
-function element(tag, text) {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  return node;
-}
-function link(id, url, label) {
-  const node = $(id);
-  node.href = url;
-  node.textContent = label;
-  node.target = "_blank";
-  node.rel = "noopener noreferrer";
-}
-async function read(name) {
-  const response = await fetch("./dados/" + name + ".json");
-  if (!response.ok) throw new Error("Arquivo de dados indisponível");
-  return response.json();
-}
+import { $, choice, element, labels, pressed, readSaved, save, sourceLink } from "./js/interface.js";
+import { setupShift } from "./js/plantao.js";
+import { setupLab } from "./js/laboratorio.js";
+
+const pages = ["auditor", "mesa", "plantao", "laboratorio"];
+
 function showPage() {
-  const current = location.hash === "#laboratorio" ? "laboratorio" : "auditor";
-  for (const id of ["auditor", "laboratorio"]) {
-    const active = id === current;
-    $(id).hidden = !active;
+  const hash = location.hash.slice(1);
+  const page = pages.includes(hash) ? hash : "auditor";
+  for (const id of pages) {
+    $(id).hidden = id !== page;
     const link = $("ir-" + id);
-    if (active) link.setAttribute("aria-current", "page");
+    if (id === page) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  document.title = "Contraprova · " + $("ir-" + current).textContent;
+  document.title = "Contraprova · " + $("ir-" + page).textContent;
 }
+
 showPage();
-window.addEventListener("hashchange", showPage);
+window.addEventListener("hashchange", () => {
+  showPage();
+  const heading = document.querySelector("main > section:not([hidden]) h1");
+  heading.tabIndex = -1;
+  heading.focus();
+});
+document.querySelector(".skip").addEventListener("click", event => {
+  event.preventDefault();
+  $("conteudo").focus();
+});
+
+async function read(name) {
+  const response = await fetch("./dados/" + name + ".json");
+  if (!response.ok) throw Error("Falha de leitura: " + name);
+  return response.json();
+}
 
 async function init() {
-  const [cases, prompts] = await Promise.all([read("casos"), read("prompts")]);
-  const picks = new Map();
+  const [cases, prompts, editions, contract] = await Promise.all(["casos", "prompts", "edicao", "contrato"].map(read));
+  const stored = readSaved("auditor-v1");
+  const picks = new Map(cases.filter(c => Object.hasOwn(labels, stored?.[c.id])).map(c => [c.id, stored[c.id]]));
+  const edits = new Map();
   let selected = cases[0];
-  let run;
-  function showRun() {
-    $("comparacao").replaceChildren();
-    $("resultado-caso").hidden = !run;
-    if (!run) return;
-    $("criterio-lab").textContent = "Gabarito proposto · " + labels[selected.referencia] + ". " + selected.criterio;
-    for (const version of Object.keys(prompts)) {
-      const answer = run.respostas.find(r => r.caso === selected.id && r.versao === version);
-      const card = element("div", "");
-      card.className = "card";
-      card.append(element("h3", version.toUpperCase() + " · " + labels[answer.rotulo]), element("p", answer.justificativa),
-        element("small", "Evidência " + answer.evidencia + " · " + selected.evidencias[answer.evidencia - 1]),
-        element("small", (answer.rotulo === selected.referencia ? "Coincide com o gabarito" : "Diverge do gabarito")));
-      $("comparacao").append(card);
-    }
+  const lab = setupLab(cases, prompts, contract, selectCase);
+  setupShift(cases, editions, (id, variant) => {
+    selectCase(id);
+    showEdit(variant);
+    location.hash = "mesa";
+  });
+
+  function selectCase(id) {
+    selected = cases.find(c => c.id === id) || cases[0];
+    render();
   }
+
+  function showVerdict() {
+    const pick = picks.get(selected.id);
+    pressed($("escolhas"), pick);
+    $("gabarito").hidden = !pick;
+    $("gabarito").replaceChildren();
+    if (!pick) return;
+    $("gabarito").append(element("strong", "Gabarito proposto · " + labels[selected.referencia]),
+      element("p", selected.criterio));
+  }
+
+  function showEdit(id) {
+    const edition = editions[selected.id];
+    const variant = edition.variantes.find(v => v.id === id) || edition.variantes[0];
+    edits.set(selected.id, variant.id);
+    pressed($("variantes"), variant.id);
+    $("mesa-titulo").replaceChildren(edition.inicio, element("mark", variant.trecho), edition.fim);
+    $("mesa-rotulo").textContent = labels[variant.rotulo];
+    $("mesa-motivo").textContent = variant.motivo;
+    $("mesa-prova").textContent = "Evidência " + variant.ev + " · " + selected.evidencias[variant.ev - 1];
+    sourceLink($("mesa-fonte"), selected.fonte, selected.instituicao);
+  }
+
   function render() {
     const c = selected;
-    $("caso-lab").value = c.id;
+    const ed = editions[c.id];
+    $("indicador-fonte").textContent = ed.credito;
+    $("indicador-valor").textContent = ed.numero;
+    $("indicador-legenda").textContent = ed.legenda;
     $("veiculo").textContent = c.veiculo;
     $("data").textContent = c.data.split("-").reverse().join("/");
     $("data").dateTime = c.data;
     $("titulo").textContent = c.titulo;
-    link("noticia", c.noticia, "Ler publicação original ↗");
-    link("fonte", c.fonte, c.instituicao + " ↗");
+    sourceLink($("noticia"), c.noticia, "Ler publicação original");
+    sourceLink($("fonte"), c.fonte, c.instituicao);
     $("evidencias").replaceChildren(...c.evidencias.map(e => element("li", e)));
-    for (const b of $("casos").children) b.setAttribute("aria-pressed", b.dataset.id === c.id);
-    for (const b of $("escolhas").children) b.setAttribute("aria-pressed", b.dataset.label === picks.get(c.id));
-    $("gabarito").hidden = !picks.has(c.id);
-    $("gabarito").replaceChildren(element("strong", "Gabarito proposto · " + labels[c.referencia]), element("p", c.criterio));
-    showRun();
+    pressed($("casos"), c.id);
+    showVerdict();
+    $("mesa-caso").value = c.id;
+    $("mesa-pergunta").textContent = ed.questao;
+    $("variantes").replaceChildren(...ed.variantes.map(v => choice(v.trecho, v.id, showEdit)));
+    showEdit(edits.get(c.id));
+    lab.show(c);
   }
+
   for (const c of cases) {
-    const b = element("button", c.tema);
-    b.dataset.id = c.id;
-    b.onclick = () => { selected = c; render(); };
-    $("casos").append(b);
-    const option = element("option", c.titulo);
+    const button = choice(c.tema, c.id, selectCase);
+    button.append(element("small", c.veiculo));
+    $("casos").append(button);
+    const option = element("option", c.tema);
     option.value = c.id;
-    $("caso-lab").append(option);
+    $("mesa-caso").append(option);
   }
-  $("caso-lab").onchange = event => {
-    selected = cases.find(c => c.id === event.target.value);
-    render();
-  };
-  for (const [key, label] of Object.entries(labels)) {
-    const b = element("button", label);
-    b.dataset.label = key;
-    b.onclick = () => { picks.set(selected.id, key); render(); };
-    $("escolhas").append(b);
+  $("mesa-caso").addEventListener("change", event => selectCase(event.target.value));
+  for (const [key, text] of Object.entries(labels)) {
+    $("escolhas").append(choice(text, key, value => {
+      picks.set(selected.id, value);
+      save("auditor-v1", Object.fromEntries(picks));
+      showVerdict();
+    }));
   }
-  for (const [version, instruction] of Object.entries(prompts)) {
-    const card = element("div", "");
-    card.className = "card";
-    card.append(element("h3", version === "v1" ? "V1 · Instrução direta" : "V2 · Auditoria por alegação"), element("p", instruction));
-    $("prompts").append(card);
-  }
-  $("arquivo").onchange = async event => {
-    const file = event.target.files[0];
-    if (!file) return;
-    try {
-      const report = JSON.parse(await file.text());
-      if (report.formato !== 1 || typeof report.modelo !== "string" || !Array.isArray(report.respostas) ||
-          report.respostas.length !== cases.length * Object.keys(prompts).length) throw Error();
-      for (const c of cases) for (const v of Object.keys(prompts)) {
-        const matches = report.respostas.filter(r => r?.caso === c.id && r.versao === v);
-        const r = matches[0];
-        if (matches.length !== 1 || !Object.hasOwn(labels, r.rotulo) || typeof r.justificativa !== "string" ||
-            !r.justificativa.trim() || !Number.isInteger(r.evidencia) || r.evidencia < 1 || r.evidencia > c.evidencias.length) throw Error();
-      }
-      run = report;
-      const scores = Object.keys(prompts).map(v => {
-        const hits = cases.filter(c => run.respostas.some(r => r.caso === c.id && r.versao === v && r.rotulo === c.referencia)).length;
-        return v.toUpperCase() + " " + hits + "/" + cases.length;
-      });
-      $("status").textContent = "Modelo " + run.modelo + " · Acertos de rótulo no piloto · " + scores.join(" · ");
-    } catch {
-      run = undefined;
-      $("status").textContent = "Arquivo inválido. Selecione o JSON completo produzido pelo avaliador.";
-    }
-    showRun();
-  };
   render();
 }
-init().catch(() => {
-  const message = "Falha ao carregar os dados. Abra o projeto pelo servidor local indicado no README.";
-  $("titulo").textContent = message;
-  $("status").textContent = message;
+
+init().catch(error => {
+  console.error(error);
+  $("falha").hidden = false;
+  $("falha").textContent = "Não foi possível carregar as fichas. Abra a demo pelo servidor local indicado no README e recarregue a página.";
+  $("titulo").textContent = "Fichas indisponíveis";
 });

@@ -1,34 +1,82 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contraprova · Auditor de manchetes</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
-<body><header><div class="wrap mast"><strong><span aria-hidden="true">◩</span> Contraprova</strong><nav class="page-tabs" aria-label="Áreas do Contraprova">
-<a id="ir-auditor" href="#auditor" aria-current="page">Auditor de manchetes</a>
-<a id="ir-laboratorio" href="#laboratorio">Laboratório de prompts</a>
-</nav></div></header><main class="wrap">
-<section id="auditor" aria-labelledby="titulo-auditor"><h1 id="titulo-auditor">Auditor de manchetes<span>.</span></h1><p class="intro">Até onde os dados sustentam o título? Confronte cada manchete com a fonte primária e teste seu próprio veredito.</p>
-<div class="grid"><aside><h2>Casos publicados</h2><nav id="casos" aria-label="Escolher manchete"></nav></aside><article id="ficha" aria-live="polite">
-<div class="meta"><span id="veiculo"></span><time id="data"></time></div><h2 id="titulo">Carregando manchetes…</h2><a id="noticia">Ler publicação original ↗</a>
-<section><div class="meta">Evidência · síntese da fonte</div><ol id="evidencias"></ol><a id="fonte"></a></section>
-<section><h3>Seu veredito</h3><div id="escolhas"></div><div id="gabarito" hidden></div></section></article></div>
-</section>
-<section id="laboratorio" aria-labelledby="titulo-laboratorio" hidden>
-<h1 id="titulo-laboratorio">Laboratório de prompts<span>.</span></h1>
-<p class="intro">Se o modelo lê a mesma manchete e recebe os mesmos dados, mudar a instrução muda o veredito?</p>
-<section class="lab-block">
-<h2>O que muda entre as rodadas?</h2>
-<p>Um prompt é a instrução que orienta o modelo. Na primeira rodada, ele recebe uma pergunta direta. Na segunda, recebe critérios para conferir cada afirmação. A manchete, as evidências, o modelo e o formato de resposta são os mesmos.</p>
-<p>Por exemplo, confirmar uma taxa de desemprego é uma tarefa. Decidir se ela foi a menor de toda a história exige conferir quando a série começou. O experimento mostra se o modelo percebe essa diferença com cada instrução.</p>
-<details><summary>Ler os dois prompts</summary><div id="prompts"></div></details>
-</section>
-<section class="lab-block">
-<h2>Compare as respostas do seu modelo</h2>
-<p>O avaliador roda no seu computador com o Ollama. Ele grava duas respostas para cada uma das três manchetes. Importe esse arquivo para comparar os vereditos e ler a justificativa de cada versão.</p>
-<details><summary>Como gerar o arquivo de resultados</summary>
-<ol><li>Com o Ollama em execução, consulte os modelos instalados com <code>ollama list</code>.</li>
-<li>Na pasta do projeto, substitua <code>NOME_DO_MODELO</code> pelo nome escolhido e execute
-<pre>python3 scripts/avaliar.py --modelo NOME_DO_MODELO</pre></li>
-<li>Quando a execução terminar, selecione o arquivo <code>resultados.json</code> abaixo.</li></ol></details>
-<label class="upload">Importar resultados <input id="arquivo" type="file" accept="application/json,.json"></label>
-<p id="status" role="status">Nenhuma execução carregada.</p>
-<div id="resultado-caso" hidden><label for="caso-lab">Manchete da comparação</label><select id="caso-lab"></select>
-<div id="comparacao"></div><p id="criterio-lab"></p></div>
-</section></section></main></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14382e">
+  <title>Contraprova · Auditor de manchetes</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="#auditor" aria-label="Contraprova, início"><span class="brand-mark" aria-hidden="true"></span>Contraprova<span class="brand-dot">.</span></a>
+    <nav class="page-tabs" aria-label="Áreas do Contraprova">
+      <a id="ir-auditor" href="#auditor" aria-current="page">Auditor de manchetes</a>
+      <a id="ir-mesa" href="#mesa">Mesa de edição</a>
+      <a id="ir-plantao" href="#plantao">Plantão às cegas</a>
+      <a id="ir-laboratorio" href="#laboratorio">Laboratório de prompts</a>
+    </nav>
+  </div></header>
+  <main id="conteudo" class="wrap" tabindex="-1">
+    <p id="falha" class="notice" role="alert" hidden></p>
+    <section id="auditor" aria-labelledby="titulo-auditor">
+      <div class="hero auditor-hero"><div><h1 id="titulo-auditor">Auditor de manchetes<span>.</span></h1>
+        <p class="intro">Até onde os dados sustentam o título? Confronte a manchete com a fonte primária e dê seu veredito.</p></div>
+        <figure class="indicator"><figcaption id="indicador-fonte"></figcaption><strong id="indicador-valor"></strong><span id="indicador-legenda"></span></figure>
+      </div>
+      <div class="desk"><aside class="archive"><h2>Casos publicados</h2><nav id="casos" aria-label="Escolher manchete"></nav></aside>
+        <article id="ficha" class="sheet">
+          <div class="meta"><span id="veiculo"></span><time id="data"></time></div>
+          <h2 id="titulo">Carregando manchetes…</h2><a id="noticia">Ler publicação original ↗</a>
+          <section><h3>Evidência da fonte</h3><ol id="evidencias" class="evidence"></ol><a id="fonte"></a></section>
+          <section><h3>Seu veredito</h3><div id="escolhas" class="choices"></div><div id="gabarito" class="notice" role="status" hidden></div></section>
+          <a class="action secondary" href="#mesa">Editar uma versão deste título →</a>
+        </article>
+      </div>
+    </section>
+    <section id="mesa" aria-labelledby="titulo-mesa" hidden>
+      <div class="hero"><h1 id="titulo-mesa">Mesa de edição<span>.</span></h1><p class="intro">Mude um trecho da manchete e veja em que ponto a evidência deixa de sustentá-la. Todas as versões aqui são exercícios editoriais.</p></div>
+      <div class="work-grid"><div class="sheet"><label for="mesa-caso">Ficha de origem</label><select id="mesa-caso"></select>
+        <h2 id="mesa-pergunta" class="section-title"></h2><div id="variantes" class="choices"></div>
+        <div class="proof"><span class="kicker">Título de exercício</span><p id="mesa-titulo" class="headline"></p></div>
+      </div><aside class="sheet analysis" aria-live="polite"><p class="kicker">Parecer editorial</p>
+        <h2 id="mesa-rotulo"></h2><p id="mesa-motivo"></p><blockquote id="mesa-prova"></blockquote><a id="mesa-fonte"></a></aside></div>
+    </section>
+    <section id="plantao" aria-labelledby="titulo-plantao" hidden>
+      <div class="hero"><h1 id="titulo-plantao">Plantão às cegas<span>.</span></h1><p class="intro">Seis títulos de exercício, com as evidências à vista e a autoria oculta. Escolha o veredito e registre sua confiança antes de descobrir a fonte.</p></div>
+      <div id="turno-inicio" class="sheet start"><h2>Assuma o plantão</h2><p>A rodada mistura temas e tipos de veredito. No fechamento, compare sua confiança com seus acertos e leve o parecer em Markdown.</p><button id="iniciar" class="primary">Começar plantão →</button></div>
+      <div id="turno-questao" class="sheet" hidden><div class="turn-progress"><p id="turno-contagem" class="kicker"></p><progress id="turno-progresso" aria-label="Respostas registradas" max="6" value="0"></progress></div>
+        <h2 id="turno-titulo" class="headline" tabindex="-1"></h2><h3>Evidências disponíveis</h3><ol id="turno-evidencias" class="evidence"></ol>
+        <fieldset id="turno-palpites"><legend>Seu veredito</legend><div id="turno-escolhas" class="choices"></div></fieldset>
+        <div id="confianca-grupo"><label for="confianca">Qual a chance de seu veredito coincidir com o gabarito?</label>
+          <div class="range-row"><input id="confianca" type="range" min="25" max="100" step="5" value="50"><output for="confianca" id="confianca-valor">50%</output></div></div>
+        <button id="confirmar" class="primary" disabled>Fechar veredito</button>
+        <div id="turno-feedback" class="notice" role="status" hidden></div>
+        <button id="avancar" class="primary" hidden>Próxima pauta →</button>
+      </div>
+      <div id="turno-fecho" class="sheet" hidden><h2 tabindex="-1">Fechamento do plantão</h2><div id="turno-placar" class="metrics"></div>
+        <div id="turno-aposta" class="notice"></div>
+        <details><summary>Rever as seis decisões</summary><ol id="turno-revisao" class="review"></ol></details>
+        <div class="actions"><button id="baixar-dossie" class="primary">Baixar parecer (.md)</button><button id="novo-turno">Novo plantão</button></div></div>
+      <p id="turno-aviso" role="status"></p>
+    </section>
+    <section id="laboratorio" aria-labelledby="titulo-laboratorio" hidden>
+      <div class="hero"><h1 id="titulo-laboratorio">Laboratório de prompts<span>.</span></h1><p class="intro">Mesma manchete, mesmas evidências. Troque a instrução e investigue o que mudou no julgamento do modelo.</p></div>
+      <div class="lab-layout"><section class="sheet"><h2>Comparar rodadas</h2><p>Explore um exemplo didático ou abra o relatório produzido pelo seu modelo no Ollama.</p>
+        <div class="actions"><button id="usar-exemplo" class="primary">Explorar exemplo</button><label class="file-label" for="arquivo">Importar resultados (.json)<input id="arquivo" type="file" accept="application/json,.json"></label></div>
+        <p id="status" role="status">Nenhuma execução carregada.</p><p id="erro-arquivo" role="alert" hidden></p>
+        <div id="resultado-caso" hidden><div id="lab-placar" class="metrics"></div><div id="lab-matriz"></div><label for="caso-lab">Manchete da comparação</label><select id="caso-lab"></select>
+          <div id="comparacao" class="comparison"></div><p id="criterio-lab" class="notice"></p></div>
+      </section><aside class="sheet"><h2>Oficina de prompts</h2><p>A V1 faz uma pergunta direta. A V2 pede que o modelo confira cada alegação. Compare as instruções ou escreva uma terceira hipótese.</p>
+        <details><summary>Ler os dois prompts</summary><div id="prompts"></div></details>
+        <label for="v3">Sua instrução · V3</label><textarea id="v3" rows="5" maxlength="6000" placeholder="Que verificação o modelo deve fazer antes de dar o veredito?"></textarea>
+        <details id="preview-v3"><summary>Inspecionar a entrada da V3</summary><label for="preview-caso">Ficha para a prévia</label><select id="preview-caso"></select><pre id="preview-texto"></pre></details>
+        <button id="baixar-prompt" disabled>Baixar prompt-v3.txt</button>
+        <details><summary>Como executar com Ollama</summary><p>Consulte seus modelos com <code>ollama list</code>. Na pasta do projeto, troque <code>MODELO</code> pelo nome instalado.</p><p>Para V1 e V2:</p><pre>python3 scripts/avaliar.py --modelo MODELO</pre><p>Para incluir a V3, salve o TXT baixado na pasta do projeto e execute:</p><pre>python3 scripts/avaliar.py --modelo MODELO --prompt-extra prompt-v3.txt</pre><p>Depois, importe <code>resultados.json</code> ao lado.</p></details>
+      </aside></div>
+    </section>
+  </main>
+</body>
+</html>
